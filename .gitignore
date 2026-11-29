@@ -30,3 +30,8 @@ results/**/*_raw.xlsx
 !probs/
 !probs/*.npy
 !probs/*.json
+
+# Arquivos internos (fora do repo público)
+docs/MIGRATION_REPORT.md
+AUDIT_pre_migracao.md
+resumo*.pdf

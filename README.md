@@ -11,13 +11,13 @@
 - **Título:** Ensembles de Deep Learning no Diagnóstico de Lesões Endoscópicas
 - **Periódico:** Artefactum, v25i112.002
 - **DOI:** *a confirmar / conforme artigo publicado*
-- **Autores:** Felipe Costa et al. (IFMA Grajaú, UFMA, IF Baiano)
+- **Autores:** Breno Augusto Tamanini; Danilo Maia Oliveira; Marcos Raffael Almeida Amorim; Felipe da Costa Mota; José Leal Rodrigues; Genilson Vieira Martins; João Otávio Bandeira Diniz; Luiz Otávio de Oliveira Souza Júnior
 - **Contato:** felipecosta3358@gmail.com
 
 ```bibtex
 @article{deepensemble_endo_artefactum_v25i112002,
   title   = {Ensembles de Deep Learning no Diagnóstico de Lesões Endoscópicas},
-  author  = {Costa, Felipe and others},
+  author  = {Tamanini, Breno Augusto and Oliveira, Danilo Maia and Amorim, Marcos Raffael Almeida and Mota, Felipe da Costa and Rodrigues, José Leal and Martins, Genilson Vieira and Diniz, João Otávio Bandeira and Souza Júnior, Luiz Otávio de Oliveira},
   journal = {Artefactum},
   volume  = {v25i112.002},
   year    = {2026},
@@ -44,7 +44,14 @@ Kvasir v1 -> Pré-processamento/Split -> 11 CNNs (hold-out 80/20, 224x224)
 - **Kvasir v1** (Pogorelov et al., 2017): https://datasets.simula.no/kvasir/
 - 4.000 imagens no cenário binário usado no pipeline principal; 2.500 imagens no cenário multiclasse experimental.
 - Instruções de download/organização: [`data/README_data.md`](data/README_data.md).
-- `Dataset/`, `Dataset_Split/`, `kvasir-dataset/`, `meu_dataset_gastro/` e `weights/` **não são versionados**.
+
+```text
+Dataset/            # dataset binário organizado por classe (não versionado)
+Dataset_Split/      # split train/val/test gerado por script (não versionado)
+kvasir-dataset/     # fonte original Kvasir (não versionado)
+```
+
+As três pastas acima estão listadas no `.gitignore`. `meu_dataset_gastro/` e `weights/` também **não são versionados**.
 
 ## Método
 
@@ -93,8 +100,7 @@ Isso recalcula os ensembles, otimiza pesos pela Eq. 4 e gera `results/tabela3_en
 │   └── README_data.md
 ├── docs/
 │   ├── AUDIT_pre_migracao.md
-│   ├── ARTEFACTUM+++002.pdf
-│   └── MIGRATION_REPORT.md
+│   └── Ensembles de Deep Learning no Diagnóstico de Lesões Endoscópicas.pdf
 ├── notebooks/
 │   └── Pipeline_Completo.ipynb
 ├── probs/                      # .npy versionados; .json gerado pelo grid search
