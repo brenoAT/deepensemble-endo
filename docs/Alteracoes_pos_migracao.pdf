@@ -1,0 +1,130 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2848 >>
+stream
+BT
+/F1 10 Tf
+50 800 Td
+14 TL
+(Alterações pós-migração - DeepEnsemble-Endo) Tj
+T*
+(Data: 2026-11-28 23:13) Tj
+T*
+() Tj
+T*
+(1\) Arquivos internos movidos para fora do repo) Tj
+T*
+(- docs/MIGRATION_REPORT.md -> C:/Users/timea/Downloads/Projeto2ano_migracao_interna/) Tj
+T*
+(- resumo do projeto.pdf \(raiz\) -> mesma pasta externa) Tj
+T*
+(- ARTEFACTUM+++002.pdf \(raiz, duplicata\) -> mesma pasta externa) Tj
+T*
+(- .gitignore atualizado: docs/MIGRATION_REPORT.md, AUDIT_pre_migracao.md, resumo*.pdf) Tj
+T*
+() Tj
+T*
+(2\) Dataset documentado no README) Tj
+T*
+(- Dataset/            # dataset binário organizado por classe \(não versionado\)) Tj
+T*
+(- Dataset_Split/      # split train/val/test gerado por script \(não versionado\)) Tj
+T*
+(- kvasir-dataset/     # fonte original Kvasir \(não versionado\)) Tj
+T*
+(- Confirmado: as três pastas estão no .gitignore) Tj
+T*
+() Tj
+T*
+(3\) Planilhas copiadas/consolidadas em results/) Tj
+T*
+(- Tabela 1: resultados-CNN_inicial/Resultados_CNN_Inicial.xlsx) Tj
+T*
+(  -> results/tabela1_holdout_11cnns.xlsx \(11 CNNs\)) Tj
+T*
+(- Tabela 2: 5 arquivos Folds-*/Resultados_KFold_FINAL-*.xlsx \(top-5, 224, sem 299/color spaces\)) Tj
+T*
+(  DenseNet121, ResNet50, InceptionV3, MobileNetV2, EfficientNetB2) Tj
+T*
+(  -> results/tabela2_kfold_top5.xlsx \(36 linhas: header+25 folds+5 médias\)) Tj
+T*
+(- Tabela 3 \(mapeamento mais próximo do oficial, confirmar\):) Tj
+T*
+(  Hard: Projeto2ºAno/Resultados_5Models_Hard_Voting.xlsx) Tj
+T*
+(  Soft: Projeto2ºAno/Resultados_5Models_Soft_Voting_Simples.xlsx) Tj
+T*
+(  Weighted: Projeto2ºAno/Resultados_Ensemble_Weighted_Soft_Voting-3Models.xlsx) Tj
+T*
+(    \(acc=0.96625, f1=0.972477; próximo de 0.9663/0.9725\)) Tj
+T*
+(  -> results/tabela3_ensembles.xlsx \(4 linhas\)) Tj
+T*
+(- Grid search: não criado, conforme solicitado.) Tj
+T*
+(- Correção: xlsx 2 e 3 regenerados \(ZIP paths com "/" em vez de "\\"\).) Tj
+T*
+() Tj
+T*
+(4\) src/legacy/) Tj
+T*
+(- Não alterado.) Tj
+T*
+() Tj
+T*
+(5\) README revisado contra PDF \(metadados XMP\)) Tj
+T*
+(- Título confirmado: Ensembles de Deep Learning no Diagnóstico de Lesões Endoscópicas) Tj
+T*
+(- PDF renomeado em docs/ com o título do artigo) Tj
+T*
+(- Autores atualizados \(ordem do PDF\): Breno Augusto Tamanini; Danilo Maia Oliveira;) Tj
+T*
+(  Marcos Raffael Almeida Amorim; Felipe da Costa Mota; José Leal Rodrigues;) Tj
+T*
+(  Genilson Vieira Martins; João Otávio Bandeira Diniz; Luiz Otávio de Oliveira Souza Júnior) Tj
+T*
+(- DOI: não extraível do PDF comprimido; mantido <a-confirmar>) Tj
+T*
+(- Revista/volume: Artefactum, v25i112.002 \(mantido\)) Tj
+T*
+(- Valores 96,63% acc / 97,25% F1 confirmados no README) Tj
+T*
+() Tj
+T*
+(6\) Commit) Tj
+T*
+(- 6eae99c \(amendado\): docs: limpa arquivos internos, documenta datasets,) Tj
+T*
+(  copia planilhas do artigo para results/ e revisa README contra o PDF) Tj
+T*
+(- git push NÃO executado) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000002985 00000 n 
+0000003111 00000 n 
+0000003168 00000 n 
+trailer
+<< /Size 6 /Root 5 0 R >>
+startxref
+3217
+%%EOF

@@ -1,0 +1,106 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2078 >>
+stream
+BT
+/F1 10 Tf
+50 800 Td
+14 TL
+(Status de reprodutibilidade - src/ DeepEnsemble-Endo) Tj
+T*
+(Data: 2026-11-28 23:26) Tj
+T*
+() Tj
+T*
+(Pergunta: os códigos em src/ vão funcionar para quem tentar rodar de fora?) Tj
+T*
+(Resposta curta: SIM para o fluxo rápido \(05-07\); COM RESSALVAS para 01-04.) Tj
+T*
+() Tj
+T*
+(1\) Fluxo rápido \(reprodução em segundos\) - FUNCIONA) Tj
+T*
+(- Scripts: src/05_ensembles.py, src/06_grid_search_weights.py, src/07_evaluate.py) Tj
+T*
+(- Testados com py -3 \(Python 3.15.2\) + numpy/pandas/scikit-learn/openpyxl.) Tj
+T*
+(- Dependem apenas de probs/*.npy já versionados no repo.) Tj
+T*
+(- Resultados obtidos:) Tj
+T*
+(  * 06 grid search: 10626 combinações, melhor acc=0.9650, f1=0.971487) Tj
+T*
+(    pesos: DenseNet121=0.25, ResNet50=0.05, InceptionV3=0.05, MobileNetV2=0.55,) Tj
+T*
+(      EfficientNetB2=0.1) Tj
+T*
+(  * 05 \(com pesos otimizados\): weighted_soft acc=0.9650, f1=0.971487 \(+/-0.005 do artigo\)) Tj
+T*
+(  * 07: gerou results/tabelas_consolidadas.xlsx) Tj
+T*
+(- Nenhum código-fonte foi alterado durante os testes; apenas artefatos gerados.) Tj
+T*
+() Tj
+T*
+(2\) Pipeline completo \(01-04\) - RESSALVAS) Tj
+T*
+(- 01_split_dataset.py: simples, mas depende do dataset fonte organizado.) Tj
+T*
+(- 02_train_baseline.py e 03_train_kfold.py: wrappers finos via runpy sobre scripts legados) Tj
+T*
+(  com código top-level e caminhos/pressupostos antigos \(Dataset_Split, Dataset_Split-T-T,) Tj
+T*
+(    etc.\).) Tj
+T*
+(- 04_consolidate_kfold.py: depende de XLSX de folds no formato esperado.) Tj
+T*
+(- Requer datasets/pesos não versionados, TensorFlow/GPU e tempo de treino.) Tj
+T*
+() Tj
+T*
+(3\) Artefatos gerados nesta validação) Tj
+T*
+(- probs/weights_optimized.json) Tj
+T*
+(- results/grid_search_weights.csv) Tj
+T*
+(- results/tabela3_ensembles.xlsx \(atualizado com pesos otimizados\)) Tj
+T*
+(- results/tabelas_consolidadas.xlsx) Tj
+T*
+() Tj
+T*
+(4\) Recomendação para README/usuários externos) Tj
+T*
+(- Deixar explícito: 05-07 = reprodução imediata; 01-04 = reprodução completa,) Tj
+T*
+(  podendo exigir ajuste de caminhos/ambiente/datasets.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000002215 00000 n 
+0000002341 00000 n 
+0000002398 00000 n 
+trailer
+<< /Size 6 /Root 5 0 R >>
+startxref
+2447
+%%EOF

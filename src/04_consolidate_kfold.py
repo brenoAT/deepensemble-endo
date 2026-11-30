@@ -1,8 +1,11 @@
-"""Consolidação da Tabela 2 — média dos 5 folds por modelo.
+"""Consolidação da Tabela 2 — média dos 5 folds por modelo (Seção 2.5).
 
-Baseado em `src/legacy/archive/k-fold-ScrpitFinal.py`, mas parametriza
-o nome/modelo e diretórios (o original tinha saída hardcoded para
-EfficientNetB2).
+Corpo de `k-fold-ScrpitFinal.py` mantido: concatena os XLSX de folds, calcula
+a média numérica por `modelo`, acrescenta a linha `fold = "mean"` e salva o
+resultado. O original tinha o nome de saída hardcoded para EfficientNetB2;
+aqui `--model`, `--folds-dir`, `--pattern` e `--output` são parâmetros.
+
+PRÉ-REQUISITO: rodar `01_` e `03_` antes; os XLSX de fold não são versionados.
 """
 
 from __future__ import annotations

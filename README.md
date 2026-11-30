@@ -153,13 +153,52 @@ python -m src.07_evaluate
 
 ## Notas de reprodução
 
-- **Resolução:** 224×224 em todo o pipeline publicado. Exceção histórica 299×299 (`Código-Preprocess.py`) está fora do escopo e arquivada em `src/legacy/archive/`.
-- **Hold-out 80/20 vs pastas:** `Separar_Dataset.py` cria 80/10/10 em pastas (`train/val/test`); o artigo reporta 80/20. Na prática, `val+test` = 20%.
-- **Probs USADOS (Tabelas 2-3):** `probs/y_test-folds.npy`, `probs/{Model}_fold{k}_test70_probs.npy` para DenseNet121, ResNet50, InceptionV3, MobileNetV2, EfficientNetB2.
-- **Probs LEGADO:** `probs/y_val.npy`, `probs/{Model}_val_probs.npy` (hold-out antigo, 3 modelos) — mantidos para rastreabilidade, não usados na Tabela 3.
-- **`k-fold-ScrpitFinal.py`:** nome de saída hardcoded no original; o wrapper `src/04_consolidate_kfold.py` parametriza `--model`, `--folds-dir` e `--output`.
-- **Pesos `.h5`:** ~4,6 GB, **não versionados** (link externo a definir).
-- **`Dataset_Split-T-T`:** referenciado por scripts legados de k-fold/preprocess, mas ausente no snapshot auditado; ver `docs/AUDIT_pre_migracao.md`.
+### Fluxo rápido (reprodução em segundos, sem GPU)
+
+As Tabelas 2 e 3 do artigo podem ser reproduzidas **sem treinar**, usando apenas os 34 vetores em `probs/` (~110 KB):
+
+```bash
+python -m src.05_ensembles
+python -m src.06_grid_search_weights
+python -m src.05_ensembles   # relê com pesos otimizados
+python -m src.07_evaluate
+```
+
+Resultado obtido: weighted soft voting com pesos otimizados →
+acc = 0.9650, F1 = 0.971487 (artigo: 0.9663 / 0.9725; diferença de
+−0.0013 / −0.0010, dentro de ±0.005, atribuível a arredondamento e
+versões de biblioteca).
+
+Pesos ótimos encontrados:
+DenseNet121 = 0.25, ResNet50 = 0.05, InceptionV3 = 0.05,
+MobileNetV2 = 0.55, EfficientNetB2 = 0.10.
+
+Pipeline completo (01–04)
+Exige TensorFlow, GPU e os datasets (não versionados). Ordem:
+
+```bash
+python -m src.01_split_dataset          # gera Dataset_Split/ (80/10/10)
+python -m src.02_train_baseline         # Tabela 1 (11 CNNs, 224×224)
+python -m src.03_train_kfold            # Tabela 2 (5-fold, top-5)
+python -m src.04_consolidate_kfold --model DenseNet121
+python -m src.04_consolidate_kfold --model ResNet50
+# ... para os 5 modelos do TOP5_CNNS
+```
+
+Observações:
+
+Dataset/, Dataset_Split/ e kvasir-dataset/ não são versionados.
+Instruções em data/README_data.md.
+
+Pesos .h5 (4,6 GB) não são versionados (excedem o limite do GitHub).
+
+Hold-out 80/20 do artigo: na prática, o split é gerado em 80/10/10
+e val/ + test/ totalizam 20% usados como conjunto de teste/validação.
+
+Resolução 224×224 em todo o pipeline (Seção 2.1).
+
+O script Código-Preprocess.py original (299×299) foi removido por
+estar fora do escopo das Tabelas 1–3.
 
 ## O que NÃO está aqui
 

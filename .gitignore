@@ -32,6 +32,8 @@ results/**/*_raw.xlsx
 !probs/*.json
 
 # Arquivos internos (fora do repo público)
+Projeto2ºAno/
+src/legacy/
 docs/MIGRATION_REPORT.md
 AUDIT_pre_migracao.md
 resumo*.pdf
