@@ -130,7 +130,7 @@ python -m src.07_evaluate
 ## Instalação
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
+git clone https://github.com/brenoAT/deepensemble-endo
 cd <PASTA_DO_REPOSITORIO>
 python -m venv .venv
 # Windows: .venv\Scripts\activate
