@@ -1,6 +1,6 @@
 # Dados — Kvasir v1
 
-Este repositório **não versiona** os datasets nem os pesos `.h5`.
+Os datasets **não são versionados** neste repositório.
 
 ## Fonte oficial
 
@@ -15,15 +15,10 @@ Este repositório **não versiona** os datasets nem os pesos `.h5`.
 
 ## Estrutura esperada
 
-Após download/organização, o projeto espera (por convenção):
-
 ```text
-Dataset/            # dataset binário organizado por classe (não versionado)
-Dataset_Split/      # split train/val/test gerado por script (não versionado)
-kvasir-dataset/     # fonte original Kvasir (não versionado)
-meu_dataset_gastro/ # variante multiclasse experimental (não versionado)
-weights/            # pesos .h5 (não versionados)
-probs/              # 34 .npy + weights_optimized.json (versionados p/ reprodução rápida)
+Dataset/        # imagens organizadas por classe (entrada do split)
+Dataset_Split/  # saída do split: train/val/test
+probs/          # 34 .npy + weights_optimized.json (versionados)
 ```
 
 `Dataset/` deve conter uma subpasta por classe:
@@ -51,9 +46,8 @@ Resultado esperado (80/10/10, semente 42):
 | `test` | 150 | 250 | 400 |
 | **Total** | **1.500** | **2.500** | **4.000** |
 
-> **Nota de reprodução:** o script gera 80/10/10 em pastas (`train/val/test`).
-> O artigo reporta hold-out 80/20; na prática, `val + test` correspondem aos 20% de avaliação.
-> Veja as Notas de Reprodução no `README.md`.
+> O script gera 80/10/10 em pastas (`train/val/test`). No artigo, o hold-out é
+> 80/20; na prática, `val/` + `test/` totalizam os 20% de avaliação.
 
 ## Probabilidades versionadas (`probs/`)
 

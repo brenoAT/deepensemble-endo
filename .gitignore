@@ -13,14 +13,10 @@ __pycache__/
 *.tmp
 Thumbs.db
 
-# Dados grandes (link externo)
+# Dados e checkpoints gerados localmente (não versionados)
 Dataset/
 Dataset_Split/
-Dataset_Split-T-T/
-kvasir-dataset/
-meu_dataset_gastro/
 weights/
-features_cache/
 
 # Resultados brutos não consolidados
 results/**/raw/
