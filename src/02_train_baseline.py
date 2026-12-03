@@ -53,7 +53,12 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
-from configs.experiment_config import DATASET_SPLIT_DIR, RESULTS_DIR, WEIGHTS_DIR
+from configs.experiment_config import (
+    DATASET_SPLIT_DIR,
+    EPOCHS_BASELINE,
+    RESULTS_DIR,
+    WEIGHTS_DIR,
+)
 
 
 # Lista ativa no original (uma por execução); todas as 11 da Tabela 1 são
@@ -321,7 +326,7 @@ def main(argv: list[str] | None = None) -> None:
         default=str(DATASET_SPLIT_DIR),
         help="Diretório base do split (precisa de train/, val/, test/). Rode 01_ antes.",
     )
-    parser.add_argument("--epochs", type=int, default=10, help="Épocas (original: 10)")
+    parser.add_argument("--epochs", type=int, default=EPOCHS_BASELINE, help="Épocas (original: 10)")
     parser.add_argument("--img-size", type=int, default=224, help="Tamanho da imagem (original: 224)")
     parser.add_argument(
         "--models",

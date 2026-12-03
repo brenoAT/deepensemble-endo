@@ -11,6 +11,8 @@ ausente no snapshot; aqui usa `DATASET_SPLIT_DIR` de configs).
 PRÉ-REQUISITO: rodar `python -m src.01_split_dataset` antes. `Dataset/` e
 `Dataset_Split/` NÃO são versionados (ver `data/README_data.md`). Requer
 TensorFlow e GPU; o original treinava um modelo/fold por vez (FOLD_TO_RUN=4).
+O conjunto de teste é `val/` + `test/` (20% do dataset), reproduzindo as
+probabilidades versionadas em `probs/` (800 amostras).
 """
 
 from __future__ import annotations
@@ -56,7 +58,13 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
-from configs.experiment_config import DATASET_SPLIT_DIR, PROBS_DIR, TOP5_CNNS, WEIGHTS_DIR
+from configs.experiment_config import (
+    DATASET_SPLIT_DIR,
+    EPOCHS_KFOLD,
+    PROBS_DIR,
+    TOP5_CNNS,
+    WEIGHTS_DIR,
+)
 
 
 # Modelos presentes no original (um por execução); --models permite o top-5 completo.
@@ -325,7 +333,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--dataset-dir",
         default=str(DATASET_SPLIT_DIR),
-        help="Diretório base do split (train/ e test/). Rode 01_ antes.",
+        help="Diretório base do split (train/, val/ e test/). Rode 01_ antes.",
     )
     parser.add_argument("--k", type=int, default=5, help="Número de folds (original: 5)")
     parser.add_argument(
@@ -334,7 +342,7 @@ def main(argv: list[str] | None = None) -> None:
         default=None,
         help="Executa apenas este fold (1..k). Original tinha FOLD_TO_RUN=4; padrão: todos",
     )
-    parser.add_argument("--epochs", type=int, default=30, help="Épocas (original: 30)")
+    parser.add_argument("--epochs", type=int, default=EPOCHS_KFOLD, help="Épocas (original: 30)")
     parser.add_argument("--img-size", type=int, default=224, help="Tamanho da imagem (original: 224)")
     parser.add_argument(
         "--models",
@@ -359,10 +367,13 @@ def main(argv: list[str] | None = None) -> None:
         except RuntimeError as e:
             print(e)
 
-    # Train + Val juntos para o K-Fold; teste permanece isolado.
+    # K-Fold sobre train; avaliação no hold-out de 20% = val + test.
     # Caminho original: Dataset_Split-T-T/train e Dataset_Split-T-T/test
     X_all, y_all = load_dataset(Path(args.dataset_dir) / 'train', img_size=args.img_size)
+    X_val, y_val = load_dataset(Path(args.dataset_dir) / 'val', img_size=args.img_size)
     X_test, y_test = load_dataset(Path(args.dataset_dir) / 'test', img_size=args.img_size)
+    X_test = np.concatenate([X_val, X_test], axis=0)
+    y_test = np.concatenate([y_val, y_test], axis=0)
 
     X_all = extract_selected_channels(X_all, melhor_canais) / 255.0
     X_test = extract_selected_channels(X_test, melhor_canais) / 255.0

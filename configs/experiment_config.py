@@ -11,7 +11,9 @@ from pathlib import Path
 # Reprodutibilidade / protocolo
 SEED = 42
 IMG_SIZE = 224
-EPOCHS = 50
+# Épocas padrão dos scripts de treino (02 e 03, respectivamente).
+EPOCHS_BASELINE = 10
+EPOCHS_KFOLD = 30
 K_FOLDS = 5
 GRID_STEP = 0.05
 THRESHOLD = 0.5
@@ -23,14 +25,14 @@ ALL_CNNS = [
     "DenseNet121",
     "ResNet50",
     "ResNet101",
-    "ResNet152",
     "InceptionV3",
-    "InceptionResNetV2",
     "MobileNetV2",
     "EfficientNetB0",
     "EfficientNetB1",
     "EfficientNetB2",
-    "Xception",
+    "EfficientNetB3",
+    "EfficientNetB4",
+    "VGG19",
 ]
 
 # Top-5 selecionadas (Algoritmo 1 / Tabela 2)

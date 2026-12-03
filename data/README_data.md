@@ -1,11 +1,9 @@
 # Dados — Kvasir v1
 
-Os datasets **não são versionados** neste repositório.
-
 ## Fonte oficial
 
 - **Dataset:** Kvasir v1 (Pogorelov et al., 2017)
-- **Link:** https://datasets.simula.no/kvasir/
+- **Link:** https://www.kaggle.com/datasets/meetnagadia/kvasir-dataset
 
 ## Cenário binário usado nas Tabelas 1–3
 
@@ -15,10 +13,13 @@ Os datasets **não são versionados** neste repositório.
 
 ## Estrutura esperada
 
+Após download/organização, o projeto espera (por convenção):
+
 ```text
-Dataset/        # imagens organizadas por classe (entrada do split)
-Dataset_Split/  # saída do split: train/val/test
-probs/          # 34 .npy + weights_optimized.json (versionados)
+Dataset/            # dataset binário organizado por classe 
+Dataset_Split/      # split train/val/test gerado por script 
+kvasir-dataset/     # fonte original Kvasir 
+probs/              # 34 .npy + weights_optimized.json (versionados p/ reprodução rápida)
 ```
 
 `Dataset/` deve conter uma subpasta por classe:
@@ -46,15 +47,7 @@ Resultado esperado (80/10/10, semente 42):
 | `test` | 150 | 250 | 400 |
 | **Total** | **1.500** | **2.500** | **4.000** |
 
-> O script gera 80/10/10 em pastas (`train/val/test`). No artigo, o hold-out é
-> 80/20; na prática, `val/` + `test/` totalizam os 20% de avaliação.
+> **Nota de reprodução:** o script gera 80/10/10 em pastas (`train/val/test`).
+> O artigo reporta hold-out 80/20; na prática, `val + test` correspondem aos 20% de avaliação.
+> Veja as Notas de Reprodução no `README.md`.
 
-## Probabilidades versionadas (`probs/`)
-
-Para reproduzir as Tabelas 2–3 sem treinar:
-
-- `y_test-folds.npy` — rótulos do conjunto de teste do k-fold;
-- `{Modelo}_fold{0..4}_test70_probs.npy` — 5 folds × 5 modelos do top-5;
-- `weights_optimized.json` — pesos da Eq. 4 encontrados pelo grid search.
-
-Total: 34 arquivos `.npy` + 1 JSON (~110 KB). Arquivos legados (`y_test.npy`, `y_val.npy`, `*_val_probs.npy`, `InceptionV3_multiclass_test_probs.npy`) são mantidos apenas para rastreabilidade e **não** entram nas Tabelas 2–3.

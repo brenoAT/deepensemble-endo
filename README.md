@@ -41,13 +41,13 @@ Kvasir v1 -> Pré-processamento/Split -> 11 CNNs (hold-out 80/20, 224x224)
 
 ## Dataset
 
-- **Kvasir v1** (Pogorelov et al., 2017): https://datasets.simula.no/kvasir/
-- 4.000 imagens no cenário binário usado no pipeline principal; 2.500 imagens no cenário multiclasse experimental.
+- **Kvasir v1** (Pogorelov et al., 2017): https://www.kaggle.com/datasets/meetnagadia/kvasir-dataset
+- 4.000 imagens no cenário binário usado no pipeline principal.
 - Os dados não são incluídos no repositório. Instruções de download e organização: [`data/README_data.md`](data/README_data.md).
 
 ## Método
 
-- **Seção 2.2 — 11 arquiteturas:** DenseNet121, ResNet50, ResNet101, ResNet152, InceptionV3, InceptionResNetV2, MobileNetV2, EfficientNetB0, EfficientNetB1, EfficientNetB2, Xception.
+- **Seção 2.2 — 11 arquiteturas:** DenseNet121, ResNet50, ResNet101, InceptionV3, MobileNetV2, EfficientNetB0, EfficientNetB1, EfficientNetB2, EfficientNetB3, EfficientNetB4, VGG19.
 - **Seção 2.3 — Algoritmo 1:** seleção das top-5 CNNs por F1 para avaliação robusta.
 - **Seção 2.4 — Ensembles:**
   - **Eq. 1:** Majority/Hard Voting
@@ -65,7 +65,7 @@ Tabela 3 — Weighted Soft Voting otimizado:
 | Artigo | 0.9663 | 0.9725 |
 | Reproduzido | **0.9650** | **0.971487** |
 
-A diferença é atribuída a arredondamento, empates no grid e versões de biblioteca. Tabelas 1–3 completas em [`results/`](results/).
+Tabelas 1–3 completas em [`results/`](results/).
 
 ## Reprodutibilidade
 
