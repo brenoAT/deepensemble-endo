@@ -4,7 +4,7 @@ Busca exaustiva em [0,1]^4 com passo 0.05, Σw=1 e w5 = 1 - soma,
 maximizando F1 do weighted soft voting sobre as probabilidades de teste
 por fold.
 
-Referência: `src/legacy/archive/Grid - Mlehores pesos.py`.
+Referência: script original da pesquisa (`Grid - Mlehores pesos.py`, não versionado).
 Saídas:
 - `probs/weights_optimized.json`
 - `results/grid_search_weights.csv`

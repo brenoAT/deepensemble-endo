@@ -1,7 +1,7 @@
 """Tabela 1 — hold-out 80/20 com 11 CNNs, 224×224 (Seção 2.2).
 
-Corpo copiado de `src/legacy/archive/Código_inicial-modificado(explicação).py`
-sem reescrita de algoritmo: Focal Loss, F1-métrica, augmentation, checkpoint
+Corpo copiado do script original da pesquisa (`Código_inicial-modificado.py`,
+não versionado) sem reescrita de algoritmo: Focal Loss, F1-métrica, augmentation, checkpoint
 por `val_loss`, melhor limiar pela curva PR e métricas seguem idênticos.
 Apenas imports, caminhos e parâmetros hardcoded foram adaptados para
 argparse/paths relativos ao repositório.

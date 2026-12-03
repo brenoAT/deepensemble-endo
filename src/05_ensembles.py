@@ -3,10 +3,9 @@
 Implementa Majority Voting (Eq. 1), Soft Voting (Eq. 2) e Weighted Soft
 Voting (Eq. 3) a partir das probabilidades salvas em `probs/`.
 
-Referência: blocos finais ativos de
-`src/legacy/archive/Ensemble-Hard voting.py`,
-`src/legacy/archive/Ensemble-Soft voting.py` e
-`src/legacy/archive/Ensemble-Weighted soft voting.py`.
+Referência: blocos finais ativos dos scripts originais da pesquisa
+(`Ensemble-Hard voting.py`, `Ensemble-Soft voting.py` e
+`Ensemble-Weighted soft voting.py`, não versionados).
 
 Sanity check: se acc/F1 do weighted_soft divergirem > 0.005 dos valores
 reportados no artigo (acc=0.9663, f1=0.9725), apenas imprime AVISO.

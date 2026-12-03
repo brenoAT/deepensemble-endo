@@ -1,7 +1,8 @@
 """Tabela 2 — StratifiedKFold k=5, top-5, 224×224 (Seção 2.4/Algoritmo 1).
 
-Corpo copiado de `src/legacy/archive/Código-k-fold.py` sem reescrita de
-algoritmo: Focal Loss, F1-métrica, augmentation, checkpoint por `val_loss`,
+Corpo copiado do script original da pesquisa (`Código-k-fold.py`, não
+versionado) sem reescrita de algoritmo: Focal Loss, F1-métrica, augmentation,
+checkpoint por `val_loss`,
 limiar ótimo, métricas e salvamento de probabilidades seguem idênticos.
 Apenas imports, caminhos e parâmetros hardcoded foram adaptados para
 argparse/paths relativos ao repositório (o original usava `Dataset_Split-T-T`,

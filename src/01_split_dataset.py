@@ -1,9 +1,9 @@
 """Preparação de dados: split 80/10/10 em pastas — Seção 2.1 / base das
 Tabelas 1-3 do artigo (hold-out 80/20 reportado = val/ + test/).
 
-Corpo copiado de `src/legacy/archive/Separar_Dataset.py` sem alteração de
-algoritmo: apenas o bloco final com caminhos hardcoded virou argparse e os
-caminhos passaram a ser relativos ao repositório.
+Corpo copiado do script original da pesquisa (`Separar_Dataset.py`, não
+versionado) sem alteração de algoritmo: apenas o bloco final com caminhos
+hardcoded virou argparse e os caminhos passaram a ser relativos ao repositório.
 """
 
 from __future__ import annotations

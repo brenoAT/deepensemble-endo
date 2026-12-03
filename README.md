@@ -184,11 +184,7 @@ Isso recalcula os ensembles, otimiza pesos pela Eq. 4 e gera `results/tabela3_en
 │   ├── 04_consolidate_kfold.py
 │   ├── 05_ensembles.py
 │   ├── 06_grid_search_weights.py
-│   ├── 07_evaluate.py
-│   └── legacy/                 # scripts originais mantidos para revisão manual
-│       ├── archive/
-│       ├── experiments/
-│       └── utils/
+│   └── 07_evaluate.py
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -289,7 +285,8 @@ estar fora do escopo das Tabelas 1–3.
 | `06_grid_search_weights.py` | ✅ 10.626 combinações; melhor `0.965000 / 0.971487` |
 | `07_evaluate.py` | ✅ Gera `results/tabelas_consolidadas.xlsx` |
 | `notebooks/Pipeline_Completo.ipynb` | ✅ Atalho 05–07 validado com CWD em `notebooks/` e na raiz |
-| `src/legacy/` | 🔒 Mantido para revisão manual (ver status de 02/03) |
+
+Os scripts `02_` e `03_` compilam (`py_compile`), mas não foram executados neste ambiente por falta de TensorFlow/cv2 e GPU. Os scripts originais da pesquisa **não são versionados**; a lógica deles está incorporada nos wrappers `01_`–`07_`.
 
 **Ambiente usado na validação rápida:** Python 3.15.2, NumPy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1, openpyxl 3.1.5. TensorFlow não possui wheel para Python 3.15 neste ambiente, por isso 02/03 não foram executados.
 
@@ -297,7 +294,7 @@ estar fora do escopo das Tabelas 1–3.
 
 - Dataset Kvasir V1 → [`data/README_data.md`](data/README_data.md)
 - Pesos `.h5` → link externo (a definir)
-- Multiclasse, color spaces, progressive finetuning, benchmark 60/20/20 → `src/legacy/experiments/` (não publicados)
+- Multiclasse, color spaces, progressive finetuning e benchmark 60/20/20 → não publicados neste repositório
 
 ## Tecnologias
 
